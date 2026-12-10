@@ -1,0 +1,143 @@
+{
+  "title": "Round B: Hard lore",
+  "categories": [
+    "One Piece",
+    "Bleach"
+  ],
+  "tiers": [
+    {
+      "name": "Hard",
+      "points": 2
+    },
+    {
+      "name": "Very hard",
+      "points": 3
+    },
+    {
+      "name": "Elite",
+      "points": 5
+    }
+  ],
+  "questions": [
+    {
+      "category": "One Piece",
+      "tier": 1,
+      "question": "What is Sengoku's Devil Fruit, including its Model?",
+      "answer": "Hito Hito no Mi, Model: Daibutsu (Buddha)"
+    },
+    {
+      "category": "Bleach",
+      "tier": 1,
+      "question": "What are the Shikai and Bankai names of Captain-Commander Yamamoto's zanpakuto?",
+      "answer": "Ryujin Jakka (Shikai), Zanka no Tachi (Bankai)"
+    },
+    {
+      "category": "One Piece",
+      "tier": 1,
+      "question": "What is Law's home island, and what disease wiped it out?",
+      "answer": "Flevance, Amber Lead Syndrome"
+    },
+    {
+      "category": "Bleach",
+      "tier": 1,
+      "question": "Who was Aizen's captain when he was lieutenant of the 5th Division?",
+      "answer": "Shinji Hirako"
+    },
+    {
+      "category": "One Piece",
+      "tier": 1,
+      "question": "What is Corazon's real name, and what is his Devil Fruit?",
+      "answer": "Donquixote Rosinante, Nagi Nagi no Mi"
+    },
+    {
+      "category": "Bleach",
+      "tier": 1,
+      "question": "What are the names of Mayuri Kurotsuchi's Shikai and Bankai?",
+      "answer": "Ashisogi Jizo (Shikai), Konjiki Ashisogi Jizo (Bankai)"
+    },
+    {
+      "category": "One Piece",
+      "tier": 1,
+      "question": "What is the full name of Kaido's Devil Fruit?",
+      "answer": "Uo Uo no Mi, Model: Seiryu"
+    },
+    {
+      "category": "Bleach",
+      "tier": 1,
+      "question": "Which former captain is Ichigo's father, and what is his zanpakuto?",
+      "answer": "Isshin Kurosaki, 10th Division captain. Zanpakuto: Engetsu"
+    },
+    {
+      "category": "One Piece",
+      "tier": 2,
+      "question": "How long did the Void Century last, and how long ago did it end?",
+      "answer": "100 years. It ended 800 years ago."
+    },
+    {
+      "category": "Bleach",
+      "tier": 2,
+      "question": "Where did Urahara hide the Hogyoku, and in whom?",
+      "answer": "Inside Rukia, in her soul"
+    },
+    {
+      "category": "One Piece",
+      "tier": 2,
+      "question": "Who built Roger's ship Oro Jackson, and from what wood?",
+      "answer": "Tom, from Adam Wood"
+    },
+    {
+      "category": "Bleach",
+      "tier": 2,
+      "question": "What is Byakuya's Bankai, and which noble house is he from?",
+      "answer": "Senbonzakura Kageyoshi. Kuchiki clan."
+    },
+    {
+      "category": "One Piece",
+      "tier": 2,
+      "question": "Name Oden's two swords.",
+      "answer": "Ame no Habakiri and Enma"
+    },
+    {
+      "category": "Bleach",
+      "tier": 2,
+      "question": "What are Ulquiorra's Resurreccion and his second release called?",
+      "answer": "Murcielago, then Segunda Etapa"
+    },
+    {
+      "category": "One Piece",
+      "tier": 2,
+      "question": "Who teamed up with Roger to defeat Rocks D. Xebec at God Valley?",
+      "answer": "Garp"
+    },
+    {
+      "category": "Bleach",
+      "tier": 2,
+      "question": "What is Yhwach's alias, and what is his Sternritter letter?",
+      "answer": "Juha Bach. Letter A, The Almighty."
+    },
+    {
+      "category": "One Piece",
+      "tier": 3,
+      "question": "Name at least 7 of the Nine Red Scabbards.",
+      "answer": "Kin'emon, Kanjuro, Raizo, Denjiro, Ashura Doji, Kawamatsu, Kikunojo, Inuarashi, Nekomamushi"
+    },
+    {
+      "category": "Bleach",
+      "tier": 3,
+      "question": "Name the Espada ranked 1 to 4.",
+      "answer": "1 Starrk, 2 Barragan, 3 Halibel, 4 Ulquiorra"
+    },
+    {
+      "category": "One Piece",
+      "tier": 3,
+      "question": "Name the seven Warlords at Marineford.",
+      "answer": "Boa Hancock, Mihawk, Moria, Kuma, Jinbe, Doflamingo, Crocodile"
+    },
+    {
+      "category": "Bleach",
+      "tier": 3,
+      "question": "Name at least 3 members of the Zero Division.",
+      "answer": "Ichibe Hyosube, Tenjiro Kirinji, Kirio Hikifune, Senjumaru Shutara, Oetsu Nimaiya"
+    }
+  ]
+}

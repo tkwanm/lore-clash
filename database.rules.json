@@ -1,0 +1,27 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": false,
+        "host": {
+          ".read": true,
+          ".write": "auth != null && (!data.exists() || data.val() === auth.uid)"
+        },
+        "state": {
+          ".read": true,
+          ".write": "auth != null && root.child('rooms/' + $room + '/host').val() === auth.uid"
+        },
+        "deck": {
+          ".read": "auth != null && root.child('rooms/' + $room + '/host').val() === auth.uid",
+          ".write": "auth != null && root.child('rooms/' + $room + '/host').val() === auth.uid"
+        },
+        "buzz": {
+          ".read": true,
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid"
+          }
+        }
+      }
+    }
+  }
+}
