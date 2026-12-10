@@ -166,6 +166,7 @@ textarea#deckText{width:100%;min-height:280px;background:var(--panel);color:var(
     <div class="sub" id="hSub">Lore Clash</div>
     <div class="roomtag hostonly" id="roomTag" hidden>
       <span>Player link</span><input id="linkIn" readonly aria-label="Player link"><button class="sbtn" id="copyBtn">Copy</button>
+      <span>Host key</span><input id="keyIn" readonly aria-label="Host key" style="max-width:9em">
     </div>
   </header>
 
@@ -231,7 +232,7 @@ textarea#deckText{width:100%;min-height:280px;background:var(--panel);color:var(
   </div>
 </div>
 
-<div class="overlay" id="role" hidden><div class="sheet"><h2>Who are you?</h2><p>Pick your name to get your buzzer.</p><div class="pick" id="pick"></div></div></div>
+<div class="overlay" id="role" hidden><div class="sheet"><h2>Who are you?</h2><p>Pick your name to get your buzzer.</p><div class="pick" id="pick"></div><p style="margin-top:14px"><button class="sbtn" id="iamHost">I'm the host</button></p></div></div>
 
 <div class="overlay" id="setup" hidden>
   <div class="sheet wide">
@@ -552,6 +553,7 @@ function subscribeBuzz(){
 async function hostBoot(){
   setRole(true);applySlot();
   $('roomTag').hidden=false;$('linkIn').value=location.origin+location.pathname+'?room='+room;
+  try{$('keyIn').value=localStorage.getItem('lckey'+room)||''}catch(e){}
   try{const d=await R('deck').once('value');if(d.exists())deck=normalizeDeck(d.val())}catch(e){showMsg('Could not read the questions','Check your Firebase rules and try again.');return}
   if(!deck||!deck.cards.length){deck=normalizeDeck({cards:[]});hideMsg();openSetup();return}
   try{
@@ -643,6 +645,9 @@ async function createRoom(){
     const code=randomCode();
     try{
       await rdb.ref('rooms/'+code+'/host').set(uid);
+      const key=randomCode()+randomCode().slice(0,2);
+      await rdb.ref('rooms/'+code+'/hostkey').set(key);
+      try{localStorage.setItem('lckey'+code,key)}catch(e){}
       room=code;history.replaceState(null,'','?room='+code);
       $('landing').hidden=true;showMsg('Setting up','Opening your game…');
       await hostBoot();return;
@@ -673,6 +678,11 @@ $('reset').addEventListener('click',()=>{
   const r=$('reset');
   if(r.dataset.arm){H.scores=[0,0];H.results={};hostGo(H.i);r.textContent='Reset scores';delete r.dataset.arm}
   else{r.dataset.arm=1;r.textContent='Tap again to confirm';setTimeout(()=>{r.textContent='Reset scores';delete r.dataset.arm},3000)}
+});
+$('iamHost').addEventListener('click',async()=>{
+  const key=(prompt('Enter the host key shown on the host screen')||'').trim().toUpperCase();if(!key)return;
+  try{await rdb.ref('rooms/'+room+'/claim/'+uid).set(key);await R('host').set(uid);try{localStorage.setItem('lckey'+room,key)}catch(e){}location.reload()}
+  catch(e){alert('That host key was not accepted. This game may be an older one without a key; start a new game instead.')}
 });
 $('hostNew').addEventListener('click',()=>{unlock();createRoom()});
 $('joinBtn').addEventListener('click',()=>{const c=$('joinCode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<4){$('landErr').textContent='Enter the room code from your host.';return}unlock();enterRoom(c)});

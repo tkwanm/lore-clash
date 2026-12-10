@@ -5,7 +5,17 @@
         ".read": false,
         "host": {
           ".read": true,
-          ".write": "auth != null && (!data.exists() || data.val() === auth.uid)"
+          ".write": "auth != null && (!data.exists() || data.val() === auth.uid || (root.child('rooms/' + $room + '/hostkey').exists() && root.child('rooms/' + $room + '/claim/' + auth.uid).val() === root.child('rooms/' + $room + '/hostkey').val()))"
+        },
+        "hostkey": {
+          ".read": false,
+          ".write": "auth != null && root.child('rooms/' + $room + '/host').val() === auth.uid"
+        },
+        "claim": {
+          "$uid": {
+            ".read": false,
+            ".write": "auth != null && auth.uid === $uid"
+          }
         },
         "state": {
           ".read": true,
