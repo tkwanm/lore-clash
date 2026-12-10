@@ -553,7 +553,9 @@ function subscribeBuzz(){
 async function hostBoot(){
   setRole(true);applySlot();
   $('roomTag').hidden=false;$('linkIn').value=location.origin+location.pathname+'?room='+room;
-  try{$('keyIn').value=localStorage.getItem('lckey'+room)||''}catch(e){}
+  let hk='';try{hk=localStorage.getItem('lckey'+room)||''}catch(e){}
+  if(!hk){hk=randomCode()+randomCode().slice(0,2);try{await R('hostkey').set(hk);try{localStorage.setItem('lckey'+room,hk)}catch(e){}}catch(e){hk=''}}
+  $('keyIn').value=hk||'Republish the database rules';
   try{const d=await R('deck').once('value');if(d.exists())deck=normalizeDeck(d.val())}catch(e){showMsg('Could not read the questions','Check your Firebase rules and try again.');return}
   if(!deck||!deck.cards.length){deck=normalizeDeck({cards:[]});hideMsg();openSetup();return}
   try{
