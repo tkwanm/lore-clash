@@ -910,16 +910,20 @@ function playerBoot(){
   setTimeout(()=>{if(!got)showMsg('Waiting for the host','The game appears here once the host opens it.')},8000);
   R('state').on('value',snap=>{got=true;onState(snap)},()=>showMsg('Could not load the game','Check the room code and your connection.'));
 }
+let locking=false;
 async function lockIn(){
-  if(HOST||!P||P.phase!=='open'||(slot!==0&&slot!==1)||myLocked(P))return;
+  if(locking||HOST||!P||P.phase!=='open'||(slot!==0&&slot!==1)||myLocked(P))return;
   const v=parseGuess($('gIn').value);if(v===null)return;
   if(P.timerEnd&&now()>=P.timerEnd)return;
-  armed=false;
+  armed=false;locking=true;
   try{
     await R('guess/'+uid).set({slot,q:P.i,v,t:firebase.database.ServerValue.TIMESTAMP});
     SND.lock();vibe([40,30,80]);
   }catch(e){setStatus('Could not lock in. Check the clock and your connection');paintOpen(P)}
+  finally{locking=false}
 }
+/* Lock on the first touch: on phones the first tap used to only close the keyboard and shift the layout, so the click never landed. */
+$('lockBtn').addEventListener('pointerdown',e=>{e.preventDefault();lockIn()});
 $('lockBtn').addEventListener('click',lockIn);
 $('gIn').addEventListener('input',()=>{armed=false;if(P)paintOpen(P)});
 $('gIn').addEventListener('keydown',e=>{if(e.key==='Enter')lockIn()});
