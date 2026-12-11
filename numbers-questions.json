@@ -101,18 +101,185 @@
       "scale": 50
     },
     {
-      "category": "One Piece",
-      "question": "What was Gol D. Roger's bounty?",
-      "answer": 5564800000,
-      "unit": "Berries",
-      "note": "The highest bounty in the series."
+      "category": "Attack on Titan",
+      "question": "In what calendar year does the Battle of Trost take place?",
+      "answer": 850,
+      "unit": "year",
+      "note": "Scored against 50 years.",
+      "scale": 50
+    },
+    {
+      "category": "Bleach",
+      "question": "What is the Espada rank of Grimmjow Jaegerjaquez?",
+      "answer": 6,
+      "unit": "rank"
+    },
+    {
+      "category": "Bleach",
+      "question": "How tall is Rukia Kuchiki?",
+      "answer": 144,
+      "unit": "cm"
+    },
+    {
+      "category": "Bleach",
+      "question": "How many episodes did the original Bleach anime run (2004 to 2012)?",
+      "answer": 366,
+      "unit": "episodes"
+    },
+    {
+      "category": "Attack on Titan",
+      "question": "How tall is Eren's Attack Titan?",
+      "answer": 15,
+      "unit": "meters"
+    },
+    {
+      "category": "Bleach",
+      "question": "What is the total number of chapters in the Bleach manga?",
+      "answer": 686,
+      "unit": "chapters",
+      "note": "There are also 12 negatively numbered chapters."
+    },
+    {
+      "category": "Attack on Titan",
+      "question": "How tall is Levi Ackerman?",
+      "answer": 160,
+      "unit": "cm"
     },
     {
       "category": "One Piece",
-      "question": "What is the combined bounty of the ten core Straw Hat Pirates, Grand Fleet not included?",
-      "answer": 8816001000,
-      "unit": "Berries",
-      "note": "Per Wikipedia's Straw Hats page."
+      "question": "What was Gol D. Roger's bounty?",
+      "answer": 5564800000,
+      "unit": "Berries"
+    },
+    {
+      "category": "Attack on Titan",
+      "question": "How many Titan powers are there in the Nine Titans?",
+      "answer": 9,
+      "unit": "Titans"
+    },
+    {
+      "category": "One Piece",
+      "question": "How many shadows did Luffy absorb to become Nightmare Luffy?",
+      "answer": 100,
+      "unit": "shadows"
+    },
+    {
+      "category": "One Piece",
+      "question": "What is Trafalgar Law's bounty after the Wano Country arc?",
+      "answer": 3000000000,
+      "unit": "Berries"
+    },
+    {
+      "category": "Attack on Titan",
+      "question": "How many anime episodes make up Attack on Titan, excluding OVAs?",
+      "answer": 94,
+      "unit": "episodes",
+      "note": "Counts vary slightly by source because of the split finale specials."
+    },
+    {
+      "category": "Bleach",
+      "question": "Which squad was Sosuke Aizen captain of before his betrayal?",
+      "answer": 5,
+      "unit": "squad"
+    },
+    {
+      "category": "One Piece",
+      "question": "How many Road Poneglyphs are needed to pinpoint Laugh Tale?",
+      "answer": 4,
+      "unit": "Road Poneglyphs"
+    },
+    {
+      "category": "Attack on Titan",
+      "question": "About how many years before the series did Ymir Fritz first gain the power of the Titans?",
+      "answer": 2000,
+      "unit": "years",
+      "note": "Approximate. Scored against the gap in years.",
+      "scale": 2000
+    },
+    {
+      "category": "One Piece",
+      "question": "What is Buggy's bounty as a Yonko?",
+      "answer": 3189000000,
+      "unit": "Berries"
+    },
+    {
+      "category": "One Piece",
+      "question": "What was Monkey D. Luffy's very first bounty?",
+      "answer": 30000000,
+      "unit": "Berries"
+    },
+    {
+      "category": "Attack on Titan",
+      "question": "How tall is the Colossal Titan?",
+      "answer": 60,
+      "unit": "meters"
+    },
+    {
+      "category": "One Piece",
+      "question": "What is Tony Tony Chopper's bounty after the Raid on Onigashima?",
+      "answer": 1000,
+      "unit": "Berries"
+    },
+    {
+      "category": "Attack on Titan",
+      "question": "How tall are the three walls of Paradis?",
+      "answer": 50,
+      "unit": "meters"
+    },
+    {
+      "category": "Bleach",
+      "question": "How tall is Ichigo Kurosaki after the timeskip?",
+      "answer": 181,
+      "unit": "cm"
+    },
+    {
+      "category": "Attack on Titan",
+      "question": "How tall is the Jaw Titan?",
+      "answer": 5,
+      "unit": "meters"
+    },
+    {
+      "category": "Bleach",
+      "question": "What is the Kido spell number of Kurohitsugi (Black Coffin)?",
+      "answer": 90,
+      "unit": "spell number",
+      "note": "Hadō #90."
+    },
+    {
+      "category": "One Piece",
+      "question": "What was Higuma the Bear's bounty?",
+      "answer": 8000000,
+      "unit": "Berries"
+    },
+    {
+      "category": "One Piece",
+      "question": "How many members make up the Worst Generation (Eleven Supernovas)?",
+      "answer": 11,
+      "unit": "pirates"
+    },
+    {
+      "category": "Bleach",
+      "question": "What is the Espada rank of Ulquiorra Cifer?",
+      "answer": 4,
+      "unit": "rank"
+    },
+    {
+      "category": "Bleach",
+      "question": "How tall is Yasutora Sado (Chad)?",
+      "answer": 197,
+      "unit": "cm"
+    },
+    {
+      "category": "One Piece",
+      "question": "What was Roronoa Zoro's bounty after the Raid on Onigashima?",
+      "answer": 1111000000,
+      "unit": "Berries"
+    },
+    {
+      "category": "Bleach",
+      "question": "What is the highest number given to the standard Hado and Bakudo spells?",
+      "answer": 99,
+      "unit": "spell number"
     },
     {
       "category": "One Piece",
@@ -127,35 +294,10 @@
       "unit": "episode"
     },
     {
-      "category": "One Piece",
-      "question": "How tall was Whitebeard?",
-      "answer": 666,
-      "unit": "cm"
-    },
-    {
-      "category": "Bleach",
-      "question": "What is the number of Bleach's final manga chapter?",
-      "answer": 686,
-      "unit": "chapter",
-      "note": "There are also 12 negatively numbered chapters."
-    },
-    {
       "category": "Bleach",
       "question": "How many tankobon volumes did the Bleach manga run to?",
       "answer": 74,
       "unit": "volumes"
-    },
-    {
-      "category": "Bleach",
-      "question": "How many episodes did the original Bleach anime run (2004 to 2012)?",
-      "answer": 366,
-      "unit": "episodes"
-    },
-    {
-      "category": "Bleach",
-      "question": "How tall is Toshiro Hitsugaya?",
-      "answer": 133,
-      "unit": "cm"
     },
     {
       "category": "Bleach",
@@ -165,34 +307,15 @@
     },
     {
       "category": "Attack on Titan",
-      "question": "How tall is Levi Ackerman?",
-      "answer": 160,
-      "unit": "cm"
-    },
-    {
-      "category": "Attack on Titan",
-      "question": "How tall is the Colossal Titan?",
-      "answer": 60,
-      "unit": "meters"
-    },
-    {
-      "category": "Attack on Titan",
-      "question": "How tall are the walls of Paradis?",
-      "answer": 50,
-      "unit": "meters"
-    },
-    {
-      "category": "Attack on Titan",
-      "question": "What is the IMDb rating of the episode \"Hero\" (Season 3, Episode 17)?",
-      "answer": 9.8,
-      "unit": "out of 10",
-      "note": "IMDb ratings drift. The host should check the live number before the game."
-    },
-    {
-      "category": "Attack on Titan",
       "question": "Counting every episode from the start, which overall episode number is \"Hero\"?",
       "answer": 54,
       "unit": "episode"
+    },
+    {
+      "category": "Attack on Titan",
+      "question": "How many episodes are in Attack on Titan Season 1?",
+      "answer": 25,
+      "unit": "episodes"
     }
   ]
 }
