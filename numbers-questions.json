@@ -1,0 +1,198 @@
+{
+  "title": "The Numbers Game",
+  "shuffle": true,
+  "readSecs": 10,
+  "questions": [
+    {
+      "category": "One Piece",
+      "question": "How many months did Portgas D. Rouge's pregnancy last?",
+      "answer": 20,
+      "unit": "months",
+      "note": "She held on through sheer willpower."
+    },
+    {
+      "category": "One Piece",
+      "question": "What is the bounty of Rockstar of the Red Hair Pirates?",
+      "answer": 94000000,
+      "unit": "Berries"
+    },
+    {
+      "category": "One Piece",
+      "question": "How many followers does Usopp famously claim to command?",
+      "answer": 8000,
+      "unit": "followers"
+    },
+    {
+      "category": "One Piece",
+      "question": "How many routes branch off from Reverse Mountain into the Grand Line?",
+      "answer": 7,
+      "unit": "routes"
+    },
+    {
+      "category": "One Piece",
+      "question": "Roughly how many times bigger than a normal giant is Oars?",
+      "answer": 4,
+      "unit": "times",
+      "note": "The wiki says more than four times the size of an average giant."
+    },
+    {
+      "category": "Bleach",
+      "question": "Rukia's Sōkatsui is Hadō number what?",
+      "answer": 33,
+      "note": "Hadō #33. Rukia uses it against Shrieker."
+    },
+    {
+      "category": "Bleach",
+      "question": "How many divisions make up the Gotei 13?",
+      "answer": 13,
+      "unit": "divisions"
+    },
+    {
+      "category": "Bleach",
+      "question": "Renji Abarai is the lieutenant of which squad number?",
+      "answer": 6,
+      "unit": "squad"
+    },
+    {
+      "category": "Bleach",
+      "question": "How many primary ranked Espada are there?",
+      "answer": 10,
+      "unit": "Espada",
+      "note": "Twelve if you count the former members."
+    },
+    {
+      "category": "Bleach",
+      "question": "Which squad number does Toshiro Hitsugaya lead as captain?",
+      "answer": 10,
+      "unit": "squad"
+    },
+    {
+      "category": "Attack on Titan",
+      "question": "What is the number of the final chapter of the Attack on Titan manga?",
+      "answer": 139,
+      "unit": "chapters"
+    },
+    {
+      "category": "Attack on Titan",
+      "question": "How many years does a Titan Shifter live after inheriting their power?",
+      "answer": 13,
+      "unit": "years",
+      "note": "The Curse of Ymir."
+    },
+    {
+      "category": "Attack on Titan",
+      "question": "How tall is the Beast Titan?",
+      "answer": 17,
+      "unit": "meters"
+    },
+    {
+      "category": "Attack on Titan",
+      "question": "What is the smallest height a Pure Titan can be?",
+      "answer": 3,
+      "unit": "meters",
+      "note": "Pure Titans range from 3 meters up."
+    },
+    {
+      "category": "Attack on Titan",
+      "question": "In what year does the Colossal Titan first breach Wall Maria?",
+      "answer": 845,
+      "unit": "year",
+      "note": "Years are scored by how many years off you are, measured against 50 years.",
+      "scale": 50
+    },
+    {
+      "category": "One Piece",
+      "question": "What was Gol D. Roger's bounty?",
+      "answer": 5564800000,
+      "unit": "Berries",
+      "note": "The highest bounty in the series."
+    },
+    {
+      "category": "One Piece",
+      "question": "What is the combined bounty of the ten core Straw Hat Pirates, Grand Fleet not included?",
+      "answer": 8816001000,
+      "unit": "Berries",
+      "note": "Per Wikipedia's Straw Hats page."
+    },
+    {
+      "category": "One Piece",
+      "question": "In which anime episode does Ace die?",
+      "answer": 483,
+      "unit": "episode"
+    },
+    {
+      "category": "One Piece",
+      "question": "In which anime episode does Luffy first awaken Gear 5?",
+      "answer": 1071,
+      "unit": "episode"
+    },
+    {
+      "category": "One Piece",
+      "question": "How tall was Whitebeard?",
+      "answer": 666,
+      "unit": "cm"
+    },
+    {
+      "category": "Bleach",
+      "question": "What is the number of Bleach's final manga chapter?",
+      "answer": 686,
+      "unit": "chapter",
+      "note": "There are also 12 negatively numbered chapters."
+    },
+    {
+      "category": "Bleach",
+      "question": "How many tankobon volumes did the Bleach manga run to?",
+      "answer": 74,
+      "unit": "volumes"
+    },
+    {
+      "category": "Bleach",
+      "question": "How many episodes did the original Bleach anime run (2004 to 2012)?",
+      "answer": 366,
+      "unit": "episodes"
+    },
+    {
+      "category": "Bleach",
+      "question": "How tall is Toshiro Hitsugaya?",
+      "answer": 133,
+      "unit": "cm"
+    },
+    {
+      "category": "Bleach",
+      "question": "How tall is Kenpachi Zaraki?",
+      "answer": 202,
+      "unit": "cm"
+    },
+    {
+      "category": "Attack on Titan",
+      "question": "How tall is Levi Ackerman?",
+      "answer": 160,
+      "unit": "cm"
+    },
+    {
+      "category": "Attack on Titan",
+      "question": "How tall is the Colossal Titan?",
+      "answer": 60,
+      "unit": "meters"
+    },
+    {
+      "category": "Attack on Titan",
+      "question": "How tall are the walls of Paradis?",
+      "answer": 50,
+      "unit": "meters"
+    },
+    {
+      "category": "Attack on Titan",
+      "question": "What is the IMDb rating of the episode \"Hero\" (Season 3, Episode 17)?",
+      "answer": 9.8,
+      "unit": "out of 10",
+      "note": "IMDb ratings drift. The host should check the live number before the game."
+    },
+    {
+      "category": "Attack on Titan",
+      "question": "Counting every episode from the start, which overall episode number is \"Hero\"?",
+      "answer": 54,
+      "unit": "episode"
+    }
+  ]
+}

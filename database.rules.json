@@ -32,6 +32,48 @@
           }
         }
       }
+    },
+    "numbers": {
+      "$room": {
+        ".read": false,
+        "host": {
+          ".read": true,
+          ".write": "auth != null && (!data.exists() || data.val() === auth.uid || (root.child('numbers/' + $room + '/hostkey').exists() && root.child('numbers/' + $room + '/claim/' + auth.uid).val() === root.child('numbers/' + $room + '/hostkey').val()))"
+        },
+        "hostkey": {
+          ".read": false,
+          ".write": "auth != null && root.child('numbers/' + $room + '/host').val() === auth.uid"
+        },
+        "claim": {
+          "$uid": {
+            ".read": false,
+            ".write": "auth != null && auth.uid === $uid"
+          }
+        },
+        "state": {
+          ".read": true,
+          ".write": "auth != null && root.child('numbers/' + $room + '/host').val() === auth.uid"
+        },
+        "deck": {
+          ".read": "auth != null && root.child('numbers/' + $room + '/host').val() === auth.uid",
+          ".write": "auth != null && root.child('numbers/' + $room + '/host').val() === auth.uid"
+        },
+        "buzz": {
+          ".read": true,
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid"
+          }
+        },
+        "guess": {
+          ".read": "auth != null && root.child('numbers/' + $room + '/host').val() === auth.uid",
+          ".write": "auth != null && root.child('numbers/' + $room + '/host').val() === auth.uid",
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && root.child('numbers/' + $room + '/state/phase').val() === 'open' && newData.child('q').val() === root.child('numbers/' + $room + '/state/i').val() && now <= root.child('numbers/' + $room + '/state/timerEnd').val() + 3000 && (!data.exists() || data.child('q').val() !== newData.child('q').val())",
+            ".validate": "newData.hasChildren(['slot','q','v','t']) && newData.child('slot').isNumber() && (newData.child('slot').val() === 0 || newData.child('slot').val() === 1) && newData.child('q').isNumber() && newData.child('v').isNumber() && newData.child('v').val() >= 0 && newData.child('t').val() === now"
+          }
+        }
+      }
     }
   }
 }
