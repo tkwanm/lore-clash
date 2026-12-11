@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Numbers Game</title>
+<title>Round 5: Finals | The Numbers Game</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Bebas+Neue&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -171,7 +171,7 @@ textarea#deckText{width:100%;min-height:260px;background:var(--panel);color:var(
 <div class="wrap">
   <header>
     <h1><span class="a">The Numbers</span><span class="m">Game</span></h1>
-    <div class="sub" id="hSub">One Piece · Bleach · Attack on Titan · closest wins</div>
+    <div class="sub" id="hSub">Round 5: Finals · One Piece · Bleach · Attack on Titan · closest wins</div>
     <div class="roomtag hostonly" id="roomTag" hidden>
       <span>Player link</span><input id="linkIn" readonly aria-label="Player link"><button class="sbtn" id="copyBtn">Copy</button>
       <span>Host key</span><input id="keyIn" readonly aria-label="Host key" style="max-width:9em">
@@ -236,8 +236,8 @@ textarea#deckText{width:100%;min-height:260px;background:var(--panel);color:var(
 
 <div class="overlay" id="landing" hidden>
   <div class="sheet">
-    <h2>The Numbers Game</h2>
-    <p>Host a new game, or join one with a room code.</p>
+    <h2>Round 5: Finals</h2>
+    <p>The Numbers Game. Host a new game, or join one with a room code.</p>
     <div class="pick"><button class="r0" id="hostNew">HOST A NEW GAME</button></div>
     <div class="joinrow">
       <input id="joinCode" maxlength="6" placeholder="ROOM CODE" autocomplete="off" autocapitalize="characters" aria-label="Room code">
@@ -327,7 +327,7 @@ function normalizeDeck(raw){
   const errs=[];
   let list=Array.isArray(raw)?raw:(raw&&Array.isArray(raw.questions)?raw.questions:null);
   if(!list)return {errs:['The file needs a "questions" list.']};
-  const d={title:String(!Array.isArray(raw)&&raw.title||'The Numbers Game').slice(0,60),shuffle:Array.isArray(raw)||raw.shuffle!==false,readSecs:(!Array.isArray(raw)&&+raw.readSecs>=1&&+raw.readSecs<=120)?Math.round(+raw.readSecs):READ_SECS,cats:[],bands:DEFAULT_BANDS.map(b=>Object.assign({},b)),cards:[]};
+  const d={title:String(!Array.isArray(raw)&&raw.title||'Round 5: Finals').slice(0,60),shuffle:Array.isArray(raw)||raw.shuffle!==false,readSecs:(!Array.isArray(raw)&&+raw.readSecs>=1&&+raw.readSecs<=120)?Math.round(+raw.readSecs):READ_SECS,cats:[],bands:DEFAULT_BANDS.map(b=>Object.assign({},b)),cards:[]};
   if(!Array.isArray(raw)&&Array.isArray(raw.bands)&&raw.bands.length){
     const bs=raw.bands.map(b=>({max:+b.max,pts:+b.pts})).filter(b=>isFinite(b.max)&&isFinite(b.pts)).sort((a,b)=>a.max-b.max);
     if(bs.length)d.bands=bs;
@@ -360,7 +360,7 @@ function parseDeckText(text){
     let raw;try{raw=JSON.parse(t)}catch(e){return {errs:['That JSON could not be read: '+e.message]}}
     return normalizeDeck(raw);
   }
-  const rows=[];const errs=[];let title='The Numbers Game';
+  const rows=[];const errs=[];let title='Round 5: Finals';
   t.split(/\r?\n/).forEach((ln,k)=>{
     ln=ln.trim();if(!ln)return;
     if(ln[0]==='#'){const m=ln.match(/^#\s*title\s*:\s*(.*)$/i);if(m)title=m[1].trim();return}
