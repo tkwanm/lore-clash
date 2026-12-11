@@ -43,7 +43,7 @@
     },
     {
       "category": "Bleach",
-      "question": "How many divisions make up the Gotei 13?",
+      "question": "How many divisions make up the Soul Society's Court Guard Companies?",
       "answer": 13,
       "unit": "divisions"
     },
@@ -153,7 +153,7 @@
     },
     {
       "category": "Attack on Titan",
-      "question": "How many Titan powers are there in the Nine Titans?",
+      "question": "Ymir's power was split into how many distinct Titans?",
       "answer": 9,
       "unit": "Titans"
     },
@@ -253,7 +253,7 @@
     },
     {
       "category": "One Piece",
-      "question": "How many members make up the Worst Generation (Eleven Supernovas)?",
+      "question": "How many rookie pirates make up the Worst Generation at Sabaody?",
       "answer": 11,
       "unit": "pirates"
     },
