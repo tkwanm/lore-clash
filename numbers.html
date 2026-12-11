@@ -288,7 +288,7 @@ const firebaseConfig={
 };
 
 /* ============ pure logic (also tested in Node) ============ */
-const SECS=30,READ_SECS=10;
+const SECS=10,READ_SECS=5;
 const DEFAULT_BANDS=[{max:1,pts:9},{max:3,pts:8},{max:10,pts:7},{max:20,pts:5},{max:35,pts:3},{max:50,pts:1}];
 const EXACT_PTS=10;
 function decOf(n){const s=String(n);const k=s.indexOf('.');if(k<0||s.indexOf('e')>=0)return 0;return Math.min(2,s.length-k-1)}
@@ -495,7 +495,7 @@ function rulesHtml(p){
   <ul class="rl">
     <li><b>READ</b><span>The question appears first. You get ${p.readSecs||READ_SECS} seconds just to read it. No typing yet.</span></li>
     <li><b>GUESS</b><span>Every question has a number as its answer. Then you get ${p.secs||SECS} seconds to type yours and lock it in.</span></li>
-    <li><b>LOCK</b><span>Locked guesses are final and hidden from your opponent until the reveal.</span></li>
+    <li><b>LOCK</b><span>One tap locks your guess for good. When both of you have locked, the answer is revealed straight away.</span></li>
     <li><b>SCORE</b><span>Points depend only on how close you are, so the same accuracy always earns the same points. The closest guess wins the question.</span></li>
     <li><b>REVEAL</b><span>The answer counts up from zero while the scale tips toward whoever is closer.</span></li>
   </ul><div class="bands">${b}</div>`;
@@ -542,7 +542,7 @@ function paintStatus(p){
   if(p.phase==='rules')s=HOST?'Press Start the game when both players are ready':'Waiting for the host to start';
   else if(p.phase==='ready')s=HOST?'Press Show question when everyone is ready':'Get ready. Question '+p.i;
   else if(p.phase==='read')s=HOST?'Reading time. Guessing opens when the clock ends':'Read the question. Guessing opens soon';
-  else if(p.phase==='open')s=HOST?'Guesses are coming in':(me!==null?(myLocked(p)?'Locked in. Waiting for the clock':'Type your number, then lock it in'):'Guesses are coming in');
+  else if(p.phase==='open')s=HOST?'Guesses are coming in':(me!==null?(myLocked(p)?'Locked in. Waiting for the clock':'Type your number and tap Lock in'):'Guesses are coming in');
   else if(p.phase==='locked')s='Guesses are locked. Waiting for the reveal';
   else if(p.phase==='reveal'){
     const r=p.reveal;
@@ -599,7 +599,7 @@ function updateClock(){
   const c=$('clock');c.classList.add('run');c.classList.toggle('low',left<=5&&left>0);
   if(n<=5&&n>0&&beep!==n){beep=n;SND.warn()}
   if(left<=0&&!HOST){const inp=$('gIn');if(!inp.disabled){inp.disabled=true;$('lockBtn').disabled=true}}
-  if(HOST&&left<=0&&H.phase==='open'){H.phase='locked';commit()}
+  if(HOST&&left<=0&&H.phase==='open'&&!H.revTimer){H.revTimer=setTimeout(()=>{H.revTimer=null;doReveal()},1300)}
 }
 setInterval(updateClock,100);
 
@@ -726,7 +726,7 @@ function paintFinal(p){
 /* ---------- host ---------- */
 function paintHost(p){
   const b=$('mainBtn');
-  const map={rules:'Start the game',ready:'Show question',read:'Open answers now',open:'Lock guesses now',locked:'Reveal answer',reveal:p.i>=p.total?'Final results':'Next question',done:'Play again'};
+  const map={rules:'Start the game',ready:'Show question',read:'Open answers now',open:'Reveal now',locked:'Reveal answer',reveal:p.i>=p.total?'Final results':'Next question',done:'Play again'};
   b.textContent=map[p.phase]||'Next';
   b.disabled=(p.phase==='reveal'&&!animDone);
   const pk=$('peekBtn');pk.disabled=!(p.i>=1&&p.phase!=='done');
@@ -740,12 +740,12 @@ function hostStep(){
   if(ph==='rules'){H.i=1;H.phase='ready';H.locked=[false,false];H.g=[null,null];H.reveal=null;H.peek=false;commit()}
   else if(ph==='ready'){H.phase='read';H.readEnd=now()+(deck.readSecs||READ_SECS)*1000;H.timerEnd=null;H.locked=[false,false];H.g=[null,null];beep=-1;H.peek=false;commit()}
   else if(ph==='read')openGuessing();
-  else if(ph==='open'){H.phase='locked';commit()}
+  else if(ph==='open')doReveal();
   else if(ph==='locked')doReveal();
   else if(ph==='reveal'){
     if(!animDone)return;
     if(H.i>=deck.cards.length){H.phase='done';H.reveal=null;commit()}
-    else{H.i++;H.phase='ready';H.timerEnd=null;H.readEnd=null;H.locked=[false,false];H.g=[null,null];H.reveal=null;H.peek=false;commit()}
+    else{H.i++;H.phase='read';H.timerEnd=null;H.readEnd=now()+(deck.readSecs||READ_SECS)*1000;H.locked=[false,false];H.g=[null,null];H.reveal=null;H.peek=false;beep=-1;commit()}
   }
   else if(ph==='done')restart(true);
 }
@@ -754,6 +754,11 @@ function openGuessing(){
   H.phase='open';H.timerEnd=now()+SECS*1000;H.readEnd=null;H.locked=[false,false];H.g=[null,null];beep=-1;commit();
 }
 async function doReveal(){
+  if(H.busy||(H.phase!=='open'&&H.phase!=='locked'))return;
+  H.busy=true;
+  try{await doReveal2()}finally{H.busy=false}
+}
+async function doReveal2(){
   const c=deck.cards[H.i-1];
   let gs=[null,null];
   try{
@@ -785,8 +790,8 @@ function subscribeGuess(){
     const lk=[!!cur[0],!!cur[1]];
     if(H.phase==='open'&&(lk[0]!==H.locked[0]||lk[1]!==H.locked[1])){
       H.locked=lk;
-      if(lk[0]&&lk[1])H.phase='locked';
       commit();
+      if(lk[0]&&lk[1])doReveal();
     }
     if(P)paintOpenIfNeeded();
   },()=>{});
@@ -909,7 +914,6 @@ async function lockIn(){
   if(HOST||!P||P.phase!=='open'||(slot!==0&&slot!==1)||myLocked(P))return;
   const v=parseGuess($('gIn').value);if(v===null)return;
   if(P.timerEnd&&now()>=P.timerEnd)return;
-  if(!armed){armed=true;paintOpen(P);setTimeout(()=>{if(armed){armed=false;if(P)paintOpen(P)}},3500);return}
   armed=false;
   try{
     await R('guess/'+uid).set({slot,q:P.i,v,t:firebase.database.ServerValue.TIMESTAMP});
