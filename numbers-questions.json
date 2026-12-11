@@ -12,7 +12,7 @@
     },
     {
       "category": "One Piece",
-      "question": "What is the bounty of Rockstar of the Red Hair Pirates?",
+      "question": "What is the bounty of Rockstar of the Red Hair Pirates (in Berries)?",
       "answer": 94000000,
       "unit": "Berries"
     },
@@ -81,13 +81,13 @@
     },
     {
       "category": "Attack on Titan",
-      "question": "How tall is the Beast Titan?",
+      "question": "How tall is the Beast Titan (in meters)?",
       "answer": 17,
       "unit": "meters"
     },
     {
       "category": "Attack on Titan",
-      "question": "What is the smallest height a Pure Titan can be?",
+      "question": "What is the smallest height a Pure Titan can be (in meters)?",
       "answer": 3,
       "unit": "meters",
       "note": "Pure Titans range from 3 meters up."
@@ -116,7 +116,7 @@
     },
     {
       "category": "Bleach",
-      "question": "How tall is Rukia Kuchiki?",
+      "question": "How tall is Rukia Kuchiki (in cm)?",
       "answer": 144,
       "unit": "cm"
     },
@@ -128,7 +128,7 @@
     },
     {
       "category": "Attack on Titan",
-      "question": "How tall is Eren's Attack Titan?",
+      "question": "How tall is Eren's Attack Titan (in meters)?",
       "answer": 15,
       "unit": "meters"
     },
@@ -141,13 +141,13 @@
     },
     {
       "category": "Attack on Titan",
-      "question": "How tall is Levi Ackerman?",
+      "question": "How tall is Levi Ackerman (in cm)?",
       "answer": 160,
       "unit": "cm"
     },
     {
       "category": "One Piece",
-      "question": "What was Gol D. Roger's bounty?",
+      "question": "What was Gol D. Roger's bounty (in Berries)?",
       "answer": 5564800000,
       "unit": "Berries"
     },
@@ -165,7 +165,7 @@
     },
     {
       "category": "One Piece",
-      "question": "What is Trafalgar Law's bounty after the Wano Country arc?",
+      "question": "What is Trafalgar Law's bounty after the Wano Country arc (in Berries)?",
       "answer": 3000000000,
       "unit": "Berries"
     },
@@ -198,43 +198,43 @@
     },
     {
       "category": "One Piece",
-      "question": "What is Buggy's bounty as a Yonko?",
+      "question": "What is Buggy's bounty as a Yonko (in Berries)?",
       "answer": 3189000000,
       "unit": "Berries"
     },
     {
       "category": "One Piece",
-      "question": "What was Monkey D. Luffy's very first bounty?",
+      "question": "What was Monkey D. Luffy's very first bounty (in Berries)?",
       "answer": 30000000,
       "unit": "Berries"
     },
     {
       "category": "Attack on Titan",
-      "question": "How tall is the Colossal Titan?",
+      "question": "How tall is the Colossal Titan (in meters)?",
       "answer": 60,
       "unit": "meters"
     },
     {
       "category": "One Piece",
-      "question": "What is Tony Tony Chopper's bounty after the Raid on Onigashima?",
+      "question": "What is Tony Tony Chopper's bounty after the Raid on Onigashima (in Berries)?",
       "answer": 1000,
       "unit": "Berries"
     },
     {
       "category": "Attack on Titan",
-      "question": "How tall are the three walls of Paradis?",
+      "question": "How tall are the three walls of Paradis (in meters)?",
       "answer": 50,
       "unit": "meters"
     },
     {
       "category": "Bleach",
-      "question": "How tall is Ichigo Kurosaki after the timeskip?",
+      "question": "How tall is Ichigo Kurosaki after the timeskip (in cm)?",
       "answer": 181,
       "unit": "cm"
     },
     {
       "category": "Attack on Titan",
-      "question": "How tall is the Jaw Titan?",
+      "question": "How tall is the Jaw Titan (in meters)?",
       "answer": 5,
       "unit": "meters"
     },
@@ -247,7 +247,7 @@
     },
     {
       "category": "One Piece",
-      "question": "What was Higuma the Bear's bounty?",
+      "question": "What was Higuma the Bear's bounty (in Berries)?",
       "answer": 8000000,
       "unit": "Berries"
     },
@@ -265,13 +265,13 @@
     },
     {
       "category": "Bleach",
-      "question": "How tall is Yasutora Sado (Chad)?",
+      "question": "How tall is Yasutora Sado (Chad) (in cm)?",
       "answer": 197,
       "unit": "cm"
     },
     {
       "category": "One Piece",
-      "question": "What was Roronoa Zoro's bounty after the Raid on Onigashima?",
+      "question": "What was Roronoa Zoro's bounty after the Raid on Onigashima (in Berries)?",
       "answer": 1111000000,
       "unit": "Berries"
     },
@@ -301,7 +301,7 @@
     },
     {
       "category": "Bleach",
-      "question": "How tall is Kenpachi Zaraki?",
+      "question": "How tall is Kenpachi Zaraki (in cm)?",
       "answer": 202,
       "unit": "cm"
     },
