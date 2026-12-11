@@ -2,95 +2,208 @@
   "title": "Round 5: Finals",
   "shuffle": true,
   "readSecs": 5,
+  "points": 1,
   "questions": [
     {
       "category": "One Piece",
       "question": "How many months did Portgas D. Rouge's pregnancy last?",
       "answer": 20,
       "unit": "months",
-      "note": "She held on through sheer willpower."
+      "note": "She held on through sheer willpower.",
+      "options": [
+        18,
+        20,
+        23,
+        24,
+        25,
+        29
+      ]
     },
     {
       "category": "One Piece",
       "question": "What is the bounty of Rockstar of the Red Hair Pirates (in Berries)?",
       "answer": 94000000,
-      "unit": "Berries"
+      "unit": "Berries",
+      "options": [
+        94000000,
+        103000000,
+        108000000,
+        113000000,
+        118000000,
+        122000000
+      ]
     },
     {
       "category": "One Piece",
       "question": "How many followers does Usopp famously claim to command?",
       "answer": 8000,
-      "unit": "followers"
+      "unit": "followers",
+      "options": [
+        8000,
+        9200,
+        9600,
+        10000,
+        10400,
+        11200
+      ]
     },
     {
       "category": "One Piece",
       "question": "How many routes branch off from Reverse Mountain into the Grand Line?",
       "answer": 7,
-      "unit": "routes"
+      "unit": "routes",
+      "options": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
     },
     {
       "category": "One Piece",
       "question": "Roughly how many times bigger than a normal giant is Oars?",
       "answer": 4,
       "unit": "times",
-      "note": "The wiki says more than four times the size of an average giant."
+      "note": "The wiki says more than four times the size of an average giant.",
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ]
     },
     {
       "category": "Bleach",
       "question": "Rukia's Sōkatsui is Hadō number what?",
       "answer": 33,
-      "note": "Hadō #33. Rukia uses it against Shrieker."
+      "note": "Hadō #33. Rukia uses it against Shrieker.",
+      "options": [
+        25,
+        33,
+        36,
+        40,
+        41,
+        43
+      ]
     },
     {
       "category": "Bleach",
       "question": "How many divisions make up the Soul Society's Court Guard Companies?",
       "answer": 13,
-      "unit": "divisions"
+      "unit": "divisions",
+      "options": [
+        7,
+        13,
+        14,
+        15,
+        17,
+        20
+      ]
     },
     {
       "category": "Bleach",
       "question": "Renji Abarai is the lieutenant of which squad number?",
       "answer": 6,
-      "unit": "squad"
+      "unit": "squad",
+      "options": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
     },
     {
       "category": "Bleach",
       "question": "How many primary ranked Espada are there?",
       "answer": 10,
       "unit": "Espada",
-      "note": "Twelve if you count the former members."
+      "note": "Twelve if you count the former members.",
+      "options": [
+        4,
+        5,
+        9,
+        10,
+        11,
+        13
+      ]
     },
     {
       "category": "Bleach",
       "question": "Which squad number does Toshiro Hitsugaya lead as captain?",
       "answer": 10,
-      "unit": "squad"
+      "unit": "squad",
+      "options": [
+        6,
+        7,
+        10,
+        11,
+        12,
+        13
+      ]
     },
     {
       "category": "Attack on Titan",
       "question": "What is the number of the final chapter of the Attack on Titan manga?",
       "answer": 139,
-      "unit": "chapters"
+      "unit": "chapters",
+      "options": [
+        83,
+        139,
+        153,
+        167,
+        181,
+        195
+      ]
     },
     {
       "category": "Attack on Titan",
       "question": "How many years does a Titan Shifter live after inheriting their power?",
       "answer": 13,
       "unit": "years",
-      "note": "The Curse of Ymir."
+      "note": "The Curse of Ymir.",
+      "options": [
+        5,
+        6,
+        8,
+        9,
+        13,
+        17
+      ]
     },
     {
       "category": "Attack on Titan",
       "question": "How tall is the Beast Titan (in meters)?",
       "answer": 17,
-      "unit": "meters"
+      "unit": "meters",
+      "options": [
+        10,
+        16,
+        17,
+        19,
+        20,
+        21
+      ]
     },
     {
       "category": "Attack on Titan",
       "question": "What is the smallest height a Pure Titan can be (in meters)?",
       "answer": 3,
       "unit": "meters",
-      "note": "Pure Titans range from 3 meters up."
+      "note": "Pure Titans range from 3 meters up.",
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
     },
     {
       "category": "Attack on Titan",
@@ -98,7 +211,14 @@
       "answer": 845,
       "unit": "year",
       "note": "Years are scored by how many years off you are, measured against 50 years.",
-      "scale": 50
+      "options": [
+        845,
+        849,
+        850,
+        851,
+        855,
+        857
+      ]
     },
     {
       "category": "Attack on Titan",
@@ -106,87 +226,198 @@
       "answer": 850,
       "unit": "year",
       "note": "Scored against 50 years.",
-      "scale": 50
+      "options": [
+        850,
+        852,
+        854,
+        858,
+        860,
+        870
+      ]
     },
     {
       "category": "Bleach",
       "question": "What is the Espada rank of Grimmjow Jaegerjaquez?",
       "answer": 6,
-      "unit": "rank"
+      "unit": "rank",
+      "options": [
+        3,
+        5,
+        6,
+        7,
+        9,
+        10
+      ]
     },
     {
       "category": "Bleach",
       "question": "How tall is Rukia Kuchiki (in cm)?",
       "answer": 144,
-      "unit": "cm"
+      "unit": "cm",
+      "options": [
+        101,
+        144,
+        158,
+        166,
+        187,
+        202
+      ]
     },
     {
       "category": "Bleach",
       "question": "How many episodes did the original Bleach anime run (2004 to 2012)?",
       "answer": 366,
-      "unit": "episodes"
+      "unit": "episodes",
+      "options": [
+        220,
+        256,
+        293,
+        329,
+        366,
+        439
+      ]
     },
     {
       "category": "Attack on Titan",
       "question": "How tall is Eren's Attack Titan (in meters)?",
       "answer": 15,
-      "unit": "meters"
+      "unit": "meters",
+      "options": [
+        14,
+        15,
+        16,
+        18,
+        19,
+        21
+      ]
     },
     {
       "category": "Bleach",
       "question": "What is the total number of chapters in the Bleach manga?",
       "answer": 686,
       "unit": "chapters",
-      "note": "There are also 12 negatively numbered chapters."
+      "note": "There are also 12 negatively numbered chapters.",
+      "options": [
+        549,
+        686,
+        755,
+        823,
+        892,
+        960
+      ]
     },
     {
       "category": "Attack on Titan",
       "question": "How tall is Levi Ackerman (in cm)?",
       "answer": 160,
-      "unit": "cm"
+      "unit": "cm",
+      "options": [
+        100,
+        130,
+        160,
+        180,
+        190,
+        220
+      ]
     },
     {
       "category": "One Piece",
       "question": "What was Gol D. Roger's bounty (in Berries)?",
       "answer": 5564800000,
-      "unit": "Berries"
+      "unit": "Berries",
+      "options": [
+        3895400000,
+        4173600000,
+        4451800000,
+        4730100000,
+        5564800000,
+        6121300000
+      ]
     },
     {
       "category": "Attack on Titan",
       "question": "Ymir's power was split into how many distinct Titans?",
       "answer": 9,
-      "unit": "Titans"
+      "unit": "Titans",
+      "options": [
+        3,
+        4,
+        5,
+        6,
+        8,
+        9
+      ]
     },
     {
       "category": "One Piece",
       "question": "How many shadows did Luffy absorb to become Nightmare Luffy?",
       "answer": 100,
-      "unit": "shadows"
+      "unit": "shadows",
+      "options": [
+        70,
+        90,
+        100,
+        110,
+        120,
+        140
+      ]
     },
     {
       "category": "One Piece",
       "question": "What is Trafalgar Law's bounty after the Wano Country arc (in Berries)?",
       "answer": 3000000000,
-      "unit": "Berries"
+      "unit": "Berries",
+      "options": [
+        2100000000,
+        2300000000,
+        2600000000,
+        3000000000,
+        3900000000,
+        4200000000
+      ]
     },
     {
       "category": "Attack on Titan",
       "question": "How many anime episodes make up Attack on Titan, excluding OVAs?",
       "answer": 94,
       "unit": "episodes",
-      "note": "Counts vary slightly by source because of the split finale specials."
+      "note": "Counts vary slightly by source because of the split finale specials.",
+      "options": [
+        71,
+        80,
+        94,
+        103,
+        108,
+        118
+      ]
     },
     {
       "category": "Bleach",
       "question": "Which squad was Sosuke Aizen captain of before his betrayal?",
       "answer": 5,
-      "unit": "squad"
+      "unit": "squad",
+      "options": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
     },
     {
       "category": "One Piece",
       "question": "How many Road Poneglyphs are needed to pinpoint Laugh Tale?",
       "answer": 4,
-      "unit": "Road Poneglyphs"
+      "unit": "Road Poneglyphs",
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ]
     },
     {
       "category": "Attack on Titan",
@@ -194,128 +425,295 @@
       "answer": 2000,
       "unit": "years",
       "note": "Approximate. Scored against the gap in years.",
-      "scale": 2000
+      "options": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000
+      ]
     },
     {
       "category": "One Piece",
       "question": "What is Buggy's bounty as a Yonko (in Berries)?",
       "answer": 3189000000,
-      "unit": "Berries"
+      "unit": "Berries",
+      "options": [
+        1913000000,
+        2392000000,
+        2551000000,
+        2711000000,
+        3189000000,
+        3986000000
+      ]
     },
     {
       "category": "One Piece",
       "question": "What was Monkey D. Luffy's very first bounty (in Berries)?",
       "answer": 30000000,
-      "unit": "Berries"
+      "unit": "Berries",
+      "options": [
+        18000000,
+        23000000,
+        24000000,
+        26000000,
+        27000000,
+        30000000
+      ]
     },
     {
       "category": "Attack on Titan",
       "question": "How tall is the Colossal Titan (in meters)?",
       "answer": 60,
-      "unit": "meters"
+      "unit": "meters",
+      "options": [
+        42,
+        51,
+        54,
+        60,
+        72,
+        78
+      ]
     },
     {
       "category": "One Piece",
       "question": "What is Tony Tony Chopper's bounty after the Raid on Onigashima (in Berries)?",
       "answer": 1000,
-      "unit": "Berries"
+      "unit": "Berries",
+      "options": [
+        600,
+        700,
+        800,
+        900,
+        1000,
+        1300
+      ]
     },
     {
       "category": "Attack on Titan",
       "question": "How tall are the three walls of Paradis (in meters)?",
       "answer": 50,
-      "unit": "meters"
+      "unit": "meters",
+      "options": [
+        35,
+        38,
+        43,
+        45,
+        50,
+        60
+      ]
     },
     {
       "category": "Bleach",
       "question": "How tall is Ichigo Kurosaki after the timeskip (in cm)?",
       "answer": 181,
-      "unit": "cm"
+      "unit": "cm",
+      "options": [
+        145,
+        163,
+        181,
+        217,
+        226,
+        253
+      ]
     },
     {
       "category": "Attack on Titan",
       "question": "How tall is the Jaw Titan (in meters)?",
       "answer": 5,
-      "unit": "meters"
+      "unit": "meters",
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ]
     },
     {
       "category": "Bleach",
       "question": "What is the Kido spell number of Kurohitsugi (Black Coffin)?",
       "answer": 90,
       "unit": "spell number",
-      "note": "Hadō #90."
+      "note": "Hadō #90.",
+      "options": [
+        54,
+        63,
+        72,
+        81,
+        90,
+        99
+      ]
     },
     {
       "category": "One Piece",
       "question": "What was Higuma the Bear's bounty (in Berries)?",
       "answer": 8000000,
-      "unit": "Berries"
+      "unit": "Berries",
+      "options": [
+        4800000,
+        6800000,
+        7200000,
+        8000000,
+        9600000,
+        11200000
+      ]
     },
     {
       "category": "One Piece",
       "question": "How many rookie pirates make up the Worst Generation at Sabaody?",
       "answer": 11,
-      "unit": "pirates"
+      "unit": "pirates",
+      "options": [
+        6,
+        11,
+        13,
+        14,
+        17,
+        18
+      ]
     },
     {
       "category": "Bleach",
       "question": "What is the Espada rank of Ulquiorra Cifer?",
       "answer": 4,
-      "unit": "rank"
+      "unit": "rank",
+      "options": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ]
     },
     {
       "category": "Bleach",
       "question": "How tall is Yasutora Sado (Chad) (in cm)?",
       "answer": 197,
-      "unit": "cm"
+      "unit": "cm",
+      "options": [
+        138,
+        197,
+        227,
+        246,
+        256,
+        276
+      ]
     },
     {
       "category": "One Piece",
       "question": "What was Roronoa Zoro's bounty after the Raid on Onigashima (in Berries)?",
       "answer": 1111000000,
-      "unit": "Berries"
+      "unit": "Berries",
+      "options": [
+        1111000000,
+        1278000000,
+        1333000000,
+        1389000000,
+        1444000000,
+        1555000000
+      ]
     },
     {
       "category": "Bleach",
       "question": "What is the highest number given to the standard Hado and Bakudo spells?",
       "answer": 99,
-      "unit": "spell number"
+      "unit": "spell number",
+      "options": [
+        49,
+        69,
+        79,
+        89,
+        99,
+        100
+      ]
     },
     {
       "category": "One Piece",
       "question": "In which anime episode does Ace die?",
       "answer": 483,
-      "unit": "episode"
+      "unit": "episode",
+      "options": [
+        362,
+        411,
+        435,
+        483,
+        555,
+        580
+      ]
     },
     {
       "category": "One Piece",
       "question": "In which anime episode does Luffy first awaken Gear 5?",
       "answer": 1071,
-      "unit": "episode"
+      "unit": "episode",
+      "options": [
+        1071,
+        1178,
+        1232,
+        1285,
+        1392,
+        1499
+      ]
     },
     {
       "category": "Bleach",
       "question": "How many tankobon volumes did the Bleach manga run to?",
       "answer": 74,
-      "unit": "volumes"
+      "unit": "volumes",
+      "options": [
+        52,
+        59,
+        63,
+        67,
+        74,
+        89
+      ]
     },
     {
       "category": "Bleach",
       "question": "How tall is Kenpachi Zaraki (in cm)?",
       "answer": 202,
-      "unit": "cm"
+      "unit": "cm",
+      "options": [
+        121,
+        152,
+        202,
+        232,
+        253,
+        283
+      ]
     },
     {
       "category": "Attack on Titan",
       "question": "Counting every episode from the start, which overall episode number is \"Hero\"?",
       "answer": 54,
-      "unit": "episode"
+      "unit": "episode",
+      "options": [
+        32,
+        38,
+        41,
+        43,
+        49,
+        54
+      ]
     },
     {
       "category": "Attack on Titan",
       "question": "How many episodes are in Attack on Titan Season 1?",
       "answer": 25,
-      "unit": "episodes"
+      "unit": "episodes",
+      "options": [
+        17,
+        24,
+        25,
+        26,
+        27,
+        30
+      ]
     }
   ]
 }

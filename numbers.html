@@ -83,14 +83,28 @@ h1 .b{font-family:var(--bleach);color:var(--moss);letter-spacing:.06em;text-shad
 .vs{font-family:var(--bleach);font-size:clamp(26px,6vw,44px);text-align:center;letter-spacing:.06em}
 .vs .w{color:#ff8fc6;text-shadow:0 0 12px #FF5CA8}.vs .f{color:#8ffaff;text-shadow:0 0 12px #00F0FF}
 .panel{background:rgba(11,15,43,.82);border:2px solid var(--panel2);border-radius:16px;padding:14px;margin-bottom:14px}
-.openrow{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:stretch}
-.clock{background:var(--panel);border:2px solid var(--panel2);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 10px}
-.clock .n{font-family:var(--bleach);font-size:72px;line-height:1;font-variant-numeric:tabular-nums}
+/* multiple choice */
+.clock{background:var(--panel);border:2px solid var(--panel2);border-radius:16px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:14px;padding:4px 10px;margin-bottom:12px}
+.clock .n{font-family:var(--bleach);font-size:56px;line-height:1;font-variant-numeric:tabular-nums}
 .clock .l{font-family:var(--cond);font-weight:700;letter-spacing:.16em;font-size:12px;color:var(--muted);text-transform:uppercase}
 .clock.run{border-color:var(--orange)}
 .clock.low{border-color:var(--bad)}
 .clock.low .n{color:var(--bad);animation:pulse .5s steps(2) infinite}
 @keyframes pulse{50%{opacity:.45}}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{position:relative;background:var(--panel);border:3px solid var(--panel2);border-radius:14px;min-height:78px;padding:8px 8px 8px 38px;font-family:var(--bleach);font-size:clamp(24px,4.6vw,38px);letter-spacing:.04em;color:var(--text);display:flex;align-items:center;justify-content:center;text-align:center;font-variant-numeric:tabular-nums;word-break:break-all;line-height:1}
+.opt .ltr{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:7px;background:var(--panel2);font-family:var(--cond);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.opt:not(:disabled):hover{border-color:var(--peach)}
+.opt:disabled{cursor:default}
+.opt.dim{opacity:.45}
+.opt.me0{border-color:var(--cyan);box-shadow:0 0 18px rgba(0,240,255,.6);opacity:1;background:rgba(0,240,255,.12)}
+.opt.me1{border-color:var(--pink);box-shadow:0 0 18px rgba(255,92,168,.6);opacity:1;background:rgba(255,92,168,.12)}
+.opt.right{border-color:var(--good);box-shadow:0 0 26px rgba(93,255,180,.7);background:rgba(93,255,180,.14);opacity:1}
+.opt.wrong{opacity:.4}
+.opt .tags{position:absolute;right:6px;top:4px;display:flex;gap:3px}
+.opt .tag{font-family:var(--cond);font-weight:700;font-size:11px;letter-spacing:.06em;border-radius:6px;padding:1px 5px;color:#05121a}
+.opt .tag.t0{background:var(--cyan)}.opt .tag.t1{background:var(--pink)}
+.opts.rev{margin:14px 0 4px}
 .entry{display:flex;flex-direction:column;gap:8px;min-width:0}
 .entry input{width:100%;background:var(--panel);border:3px solid var(--panel2);border-radius:14px;color:var(--text);padding:10px 14px;font-family:var(--bleach);font-size:48px;letter-spacing:.06em;text-align:center}
 .entry input:disabled{opacity:.5}
@@ -168,8 +182,7 @@ textarea#deckText{width:100%;min-height:260px;background:var(--panel);color:var(
 @media (max-width:640px){
   .dot{width:7px;height:7px}.dots{gap:3px}
   .deckbar{font-size:13px}
-  .openrow{grid-template-columns:1fr}
-  .clock{flex-direction:row;gap:12px;min-height:64px}.clock .n{font-size:54px}
+  .opts{grid-template-columns:repeat(2,1fr)}.opt{min-height:70px}
   .results{gap:8px}.rcard .gv{font-size:28px}
 }
 </style>
@@ -179,7 +192,7 @@ textarea#deckText{width:100%;min-height:260px;background:var(--panel);color:var(
 <div class="wrap">
   <header>
     <h1><span class="a">The Numbers</span><span class="m">Game</span></h1>
-    <div class="sub" id="hSub">Round 5: Finals · One Piece · Bleach · Attack on Titan · closest wins</div>
+    <div class="sub" id="hSub">Round 5: Finals · One Piece · Bleach · Attack on Titan · pick the right number</div>
     <div class="roomtag hostonly" id="roomTag" hidden>
       <span>Player link</span><input id="linkIn" readonly aria-label="Player link"><button class="sbtn" id="copyBtn">Copy</button>
       <span>Host key</span><input id="keyIn" readonly aria-label="Host key" style="max-width:9em">
@@ -198,23 +211,17 @@ textarea#deckText{width:100%;min-height:260px;background:var(--panel);color:var(
   <div class="qcard rules" id="qcard"></div>
 
   <section class="panel" id="sOpen" hidden>
-    <div class="openrow">
-      <div class="clock" id="clock"><span class="n" id="cn">30</span><span class="l" id="cl">seconds to guess</span></div>
-      <div class="entry playeronly" id="entry">
-        <input id="gIn" inputmode="decimal" autocomplete="off" placeholder="Your number" aria-label="Your guess">
-        <div class="mult"><button data-m="1000" aria-label="times a thousand">K</button><button data-m="1000000" aria-label="times a million">M</button><button data-m="1000000000" aria-label="times a billion">B</button><button data-m="0" aria-label="clear">CLEAR</button></div>
-        <div class="prev" id="gPrev"></div>
-        <button class="lock" id="lockBtn" disabled>LOCK IN</button>
-      </div>
-      <div class="entry hostonly" id="hostGuess"><div class="prev" id="hostG">Guesses appear here for you only</div></div>
-    </div>
+    <div class="clock" id="clock"><span class="n" id="cn">10</span><span class="l" id="cl">seconds to guess</span></div>
+    <div class="opts" id="opts" role="group" aria-label="Answer choices"></div>
+    <div class="prev hostonly" id="hostG"></div>
     <div class="lockrow" id="lockrow"></div>
   </section>
 
   <section class="panel rev" id="sReveal" hidden>
     <div class="count" id="count">0<small id="cunit"></small></div>
     <div class="track" id="track"><div class="fill" id="fill"></div></div>
-    <svg id="scale" viewBox="0 0 420 250" role="img" aria-label="Balance scale tipping toward the closer guess"></svg>
+    <div class="opts rev" id="optsRev"></div>
+    <svg id="scale" viewBox="0 0 420 250" role="img" aria-label="Balance scale tipping toward whoever got it right"></svg>
     <div class="results" id="results"></div>
     <div class="rnote" id="rnote"></div>
   </section>
@@ -260,7 +267,7 @@ textarea#deckText{width:100%;min-height:260px;background:var(--panel);color:var(
 <div class="overlay" id="setup" hidden>
   <div class="sheet wide">
     <h2>Question set</h2>
-    <p>Paste or upload a <b>JSON</b> file, or tap <b>Load starter questions</b>. Each question needs <code>category</code>, <code>question</code> and a numeric <code>answer</code>. Optional: <code>unit</code>, <code>note</code>, and <code>scale</code> (for things like years, where percent error makes no sense: error is measured against this number instead). Plain lines also work: <code>category | question | answer | unit | note</code>.</p>
+    <p>Paste or upload a <b>JSON</b> file, or tap <b>Load starter questions</b>. Each question needs <code>category</code>, <code>question</code> and a numeric <code>answer</code>. Six answer choices are used per question: add your own in <code>options</code> (it must include the answer; any missing ones are filled in automatically), or leave it out and they are generated. Optional: <code>unit</code>, <code>note</code>, <code>min</code>/<code>max</code> (limits for generated options). Deck-level <code>points</code> sets points per right answer (default 1). Plain lines also work: <code>category | question | answer | unit | note</code>.</p>
     <textarea id="deckText" spellcheck="false" aria-label="Question set"></textarea>
     <div class="srow">
       <input type="file" id="deckFile" accept=".json,.txt,.csv,application/json,text/plain" aria-label="Upload a question file">
@@ -306,29 +313,45 @@ function parseGuess(s){
 }
 /* Points depend only on how far off a guess is, never on the question, the player or the other guess.
    Exact = 10. Otherwise the percent error (against the answer, or against the question's own scale) picks a band. */
-function judgeOne(guess,answer,scale,bands){
-  if(guess==null||!isFinite(guess))return {pts:0,diff:null,pct:null};
-  const diff=Math.abs(guess-answer);
-  if(diff<=1e-9*Math.max(1,Math.abs(answer)))return {pts:EXACT_PTS,diff:0,pct:0};
-  const base=Math.abs(scale>0?scale:answer);
-  const pct=base===0?null:diff/base*100;
-  let pts=0;
-  if(pct!==null)for(const b of bands){if(pct<=b.max){pts=b.pts;break}}
-  return {pts,diff,pct};
+/* Multiple choice: right or wrong. A correct pick earns the deck's points (default 1); nothing depends on how close a wrong pick was. */
+function judge(answer,guesses,pts){
+  const tol=1e-9*Math.max(1,Math.abs(answer));
+  const ok=guesses.map(g=>g!=null&&isFinite(g)&&Math.abs(g-answer)<=tol);
+  const p=ok.map(x=>x?pts:0);
+  const w=ok[0]&&ok[1]?-1:(ok[0]?0:(ok[1]?1:-2));
+  return {p,ok,w};
 }
-function judge(answer,guesses,scale,bands){
-  const r=[judgeOne(guesses[0],answer,scale,bands),judgeOne(guesses[1],answer,scale,bands)];
-  const d0=r[0].diff,d1=r[1].diff;let w;
-  if(d0==null&&d1==null)w=-2;
-  else if(d0==null)w=1;
-  else if(d1==null)w=0;
-  else if(Math.abs(d0-d1)<=1e-9*Math.max(1,Math.abs(answer)))w=-1;
-  else w=d0<d1?0:1;
-  const p=[r[0].pts,r[1].pts];
-  /* Whoever is closest always gets at least 1 point, however far off both guesses are. */
-  if(w>=0)p[w]=Math.max(p[w],1);
-  else if(w===-1){if(d0!=null)p[0]=Math.max(p[0],1);if(d1!=null)p[1]=Math.max(p[1],1)}
-  return {p,d:[d0,d1],pct:[r[0].pct,r[1].pct],w};
+/* Builds exactly six sorted options including the answer. Wrong options sit close enough to be tempting and share the answer's rounding, so the answer does not stand out. */
+function genOptions(a,opt){
+  opt=opt||{};
+  const have=(opt.have||[]).filter(v=>v!==a&&isFinite(v));
+  const dec=decOf(a),unit=Math.pow(10,-dec);
+  const isInt=dec===0;
+  const lo=opt.lo!=null?opt.lo:(a>=1?1:0),hi=opt.hi!=null?opt.hi:Infinity;
+  const fix=v=>Math.round(v*Math.pow(10,dec))/Math.pow(10,dec);
+  let cands=[];
+  if(opt.year&&isInt){cands=[-20,-15,-12,-10,-8,-6,-5,-4,-3,-2,2,3,4,5,6,8,10,12,15,20].map(d=>a+d)}
+  else if(isInt&&Math.abs(a)<=30){const R=Math.min(9,Math.max(3,Math.ceil(Math.abs(a)*0.6)));for(let d=-R;d<=R;d++)if(d)cands.push(a+d)}
+  else{
+    let t=1;if(isInt&&a>0)while(a%(t*10)===0)t*=10;
+    const cap=Math.pow(10,Math.max(0,Math.floor(Math.log10(Math.abs(a)||1))-1));
+    const g=isInt?Math.max(1,Math.min(t,cap)):unit;
+    [0.6,0.7,0.75,0.8,0.85,0.9,1.1,1.15,1.2,1.25,1.3,1.4].forEach(f=>cands.push(fix(Math.round(a*f/g)*g)));
+  }
+  const ok=v=>isFinite(v)&&v>=lo&&v<=hi&&v!==a&&have.indexOf(v)<0;
+  cands=Array.from(new Set(cands.filter(ok)));
+  const below=shuffled(cands.filter(v=>v<a)),above=shuffled(cands.filter(v=>v>a));
+  const pick=[];
+  const take=(arr,n)=>{while(n-->0&&arr.length)pick.push(arr.shift())};
+  const need=5-have.length;
+  /* the answer lands in a random slot, not always the middle */
+  let bc=randInt(need+1);bc=Math.max(need-above.length,Math.min(bc,below.length));bc=Math.max(0,bc);
+  take(below,bc);take(above,need-bc);
+  const rest=shuffled(below.concat(above));
+  while(pick.length<need&&rest.length)pick.push(rest.shift());
+  let k=1;const step=isInt?Math.max(1,Math.round(Math.abs(a)*0.05)):unit;
+  while(pick.length<need&&k<200){[a+step*k,a-step*k].forEach(v=>{v=fix(v);if(pick.length<need&&ok(v)&&pick.indexOf(v)<0)pick.push(v)});k++}
+  return have.concat(pick).concat([a]).sort((x,y)=>x-y);
 }
 function randInt(n){
   if(window.crypto&&crypto.getRandomValues){const a=new Uint32Array(1);const lim=Math.floor(4294967296/n)*n;let x;do{crypto.getRandomValues(a);x=a[0]}while(x>=lim);return x%n}
@@ -344,6 +367,7 @@ function normalizeDeck(raw){
     const bs=raw.bands.map(b=>({max:+b.max,pts:+b.pts})).filter(b=>isFinite(b.max)&&isFinite(b.pts)).sort((a,b)=>a.max-b.max);
     if(bs.length)d.bands=bs;
   }
+  d.points=(!Array.isArray(raw)&&+raw.points>0)?Math.round(+raw.points):1;
   list.forEach((x,n)=>{
     if(!x||typeof x!=='object'){errs.push(`Question ${n+1}: not an object`);return}
     const cat=String(x.category!=null?x.category:(x.cat!=null?x.cat:'Numbers')).trim().slice(0,24)||'Numbers';
@@ -355,7 +379,19 @@ function normalizeDeck(raw){
     if(a==null||!isFinite(a)){errs.push(`Question ${n+1}: answer must be a number`);return}
     let ci=d.cats.findIndex(c=>c.toLowerCase()===cat.toLowerCase());
     if(ci<0){if(d.cats.length>=6){errs.push(`Question ${n+1}: use 6 categories or fewer`);return}d.cats.push(cat);ci=d.cats.length-1}
-    const c={c:ci,q,a};
+    let have=null;
+    if(Array.isArray(x.options)){
+      have=x.options.map(v=>typeof v==='number'?v:parseGuess(v));
+      if(have.some(v=>v==null||!isFinite(v))){errs.push(`Question ${n+1}: every option must be a number`);return}
+      have=Array.from(new Set(have));
+      if(have.indexOf(a)<0){errs.push(`Question ${n+1}: options must include the answer`);return}
+      if(have.length>6){errs.push(`Question ${n+1}: use 6 options or fewer`);return}
+      have=have.filter(v=>v!==a);
+    }
+    const unitS=x.unit?String(x.unit).slice(0,20):'';
+    const gen=genOptions(a,{have:have||[],year:/^year$/i.test(unitS),lo:+x.min>=0&&x.min!=null?+x.min:undefined,hi:x.max!=null&&isFinite(+x.max)?+x.max:undefined});
+    if(gen.length!==6){errs.push(`Question ${n+1}: could not build 6 options. Add an options list`);return}
+    const c={c:ci,q,a,o:gen};
     if(x.unit)c.unit=String(x.unit).slice(0,20);
     if(x.note)c.note=String(x.note).slice(0,200);
     if(+x.scale>0)c.scale=+x.scale;
@@ -384,7 +420,7 @@ function parseDeckText(text){
   return normalizeDeck({title,questions:rows});
 }
 function deckToJson(d){
-  return JSON.stringify({title:d.title,shuffle:d.shuffle!==false,readSecs:d.readSecs||READ_SECS,questions:d.cards.map(c=>{const o={category:d.cats[c.c],question:c.q,answer:c.a};if(c.unit)o.unit=c.unit;if(c.note)o.note=c.note;if(c.scale)o.scale=c.scale;return o})},null,2);
+  return JSON.stringify({title:d.title,shuffle:d.shuffle!==false,readSecs:d.readSecs||READ_SECS,points:d.points||1,questions:d.cards.map(c=>{const o={category:d.cats[c.c],question:c.q,answer:c.a,options:c.o};if(c.unit)o.unit=c.unit;if(c.note)o.note=c.note;if(c.scale)o.scale=c.scale;return o})},null,2);
 }
 function toMap(x){const o={};if(!x)return o;Object.keys(x).forEach(k=>{if(x[k]!==null&&x[k]!==undefined)o[k]=x[k]});return o}
 
@@ -434,7 +470,8 @@ function pubState(){
   const c=H.i>=1&&deck&&deck.cards[H.i-1]?deck.cards[H.i-1]:null;
   const o={ts:Date.now(),i:H.i,total:deck.cards.length,phase:H.phase,title:deck.title,secs:SECS,
     cat:c?deck.cats[c.c]:'',ci:c?c.c:0,q:c?c.q:'',unit:c&&c.unit?c.unit:'',timerEnd:H.timerEnd,readEnd:H.readEnd,readSecs:deck.readSecs||READ_SECS,locked:H.locked,names:H.names,
-    results:H.results,won:H.won,adj:H.adj,bands:deck.bands,cseq:deck.cards.map(x=>x.c).join(''),cats:deck.cats,seq:H.seq};
+    results:H.results,won:H.won,adj:H.adj,bands:deck.bands,cseq:deck.cards.map(x=>x.c).join(''),cats:deck.cats,seq:H.seq,points:deck.points||1};
+  if(c&&c.o)o.opts=c.o;
   if(H.reveal)o.reveal=H.reveal;
   return o;
 }
@@ -446,9 +483,9 @@ function normPub(p){
   p.results=toMap(p.results);p.won=toMap(p.won);
   p.bands=Array.isArray(p.bands)&&p.bands.length?p.bands.filter(Boolean):DEFAULT_BANDS;
   p.cats=Array.isArray(p.cats)?p.cats.filter(Boolean):[];
-  p.cseq=String(p.cseq||'');
+  p.cseq=String(p.cseq||'');p.opts=Array.isArray(p.opts)?p.opts.filter(v=>typeof v==='number'):[];p.points=+p.points||1;
   if(p.timerEnd===undefined)p.timerEnd=null;if(p.readEnd===undefined)p.readEnd=null;p.readSecs=p.readSecs||READ_SECS;
-  if(p.reveal){const r=p.reveal;r.g=[r.g&&r.g[0]!=null?r.g[0]:null,r.g&&r.g[1]!=null?r.g[1]:null];r.p=[+(r.p&&r.p[0])||0,+(r.p&&r.p[1])||0];r.d=[r.d&&r.d[0]!=null?r.d[0]:null,r.d&&r.d[1]!=null?r.d[1]:null];r.pct=[r.pct&&r.pct[0]!=null?r.pct[0]:null,r.pct&&r.pct[1]!=null?r.pct[1]:null]}
+  if(p.reveal){const r=p.reveal;r.g=[r.g&&r.g[0]!=null?r.g[0]:null,r.g&&r.g[1]!=null?r.g[1]:null];r.p=[+(r.p&&r.p[0])||0,+(r.p&&r.p[1])||0];r.ok=[!!(r.ok&&r.ok[0]),!!(r.ok&&r.ok[1])];r.opts=Array.isArray(r.opts)?r.opts:[]}
   return p;
 }
 const nm=(p,i)=>(p&&p.names&&p.names[i])||('Player '+(i+1));
@@ -493,16 +530,14 @@ function buildDots(p){
   $('dots').innerHTML=h;
 }
 function rulesHtml(p){
-  const b=[`<span>Exact <b>${EXACT_PTS}</b></span>`].concat(p.bands.map(x=>`<span>within ${x.max}% <b>${x.pts}</b></span>`)).concat(['<span>further <b>0</b></span>','<span>closest always <b>1+</b></span>']).join('');
   return `<div class="chips"><span class="chip">Rules</span></div>
   <div class="vs"><span class="f">${esc(nm(p,0))}</span> vs <span class="w">${esc(nm(p,1))}</span></div>
   <ul class="rl">
-    <li><b>READ</b><span>The question appears first. You get ${p.readSecs||READ_SECS} seconds just to read it. No typing yet.</span></li>
-    <li><b>GUESS</b><span>Every question has a number as its answer. Then you get ${p.secs||SECS} seconds to type yours and lock it in.</span></li>
-    <li><b>LOCK</b><span>One tap locks your guess for good. When both of you have locked, the answer is revealed straight away.</span></li>
-    <li><b>SCORE</b><span>Points depend only on how close you are, so the same accuracy always earns the same points. The closest guess wins the question.</span></li>
-    <li><b>REVEAL</b><span>The answer counts up from zero while the scale tips toward whoever is closer.</span></li>
-  </ul><div class="bands">${b}</div>`;
+    <li><b>READ</b><span>Each question shows for ${p.readSecs||READ_SECS} seconds first, with its six answers. Read only, no tapping yet.</span></li>
+    <li><b>PICK</b><span>Then it is quick fire: ${p.secs||SECS} seconds to tap one of the six numbers. One tap locks it for good.</span></li>
+    <li><b>SCORE</b><span>Right is ${p.points||1} point${(p.points||1)===1?'':'s'}. Wrong is 0. How close you were does not matter.</span></li>
+    <li><b>REVEAL</b><span>When both of you have locked, the answer counts up from zero and the scale tips toward whoever got it right.</span></li>
+  </ul>`;
 }
 function paintQuestion(p){
   const q=$('qcard');
@@ -546,46 +581,46 @@ function paintStatus(p){
   if(p.phase==='rules')s=HOST?'Press Start the game when both players are ready':'Waiting for the host to start';
   else if(p.phase==='ready')s=HOST?'Press Show question when everyone is ready':'Get ready. Question '+p.i;
   else if(p.phase==='read')s=HOST?'Reading time. Guessing opens when the clock ends':'Read the question. Guessing opens soon';
-  else if(p.phase==='open')s=HOST?'Guesses are coming in':(me!==null?(myLocked(p)?'Locked in. Waiting for the clock':'Type your number and tap Lock in'):'Guesses are coming in');
+  else if(p.phase==='open')s=HOST?'Guesses are coming in':(me!==null?(myLocked(p)?'Locked in. Waiting for your opponent':'Tap your answer'):'Picks are coming in');
   else if(p.phase==='locked')s='Guesses are locked. Waiting for the reveal';
   else if(p.phase==='reveal'){
     const r=p.reveal;
     if(!animDone)s='Counting up…';
-    else s=r.w===-2?'Nobody locked in a guess':(r.w===-1?'Dead heat. Same distance':nm(p,r.w)+' is closest!');
+    else s=r.w===-2?'Nobody got it':(r.w===-1?'Both right!':nm(p,r.w)+' got it!');
   }
   else if(p.phase==='done')s='Final standings';
   setStatus(s);
 }
 function myLocked(p){return myGuess&&myGuess.q===p.i&&typeof myGuess.v==='number'}
+let optSig='';
+function optTags(p,vals){
+  return v=>{const t=[0,1].filter(i=>vals[i]===v).map(i=>`<span class="tag t${i}">${esc(nm(p,i).slice(0,6).toUpperCase())}</span>`).join('');return t?`<span class="tags">${t}</span>`:''};
+}
+function renderOpts(el,p,o){
+  /* o: {mine, picks, correct, enabled}. Only rebuild when something changed, so a tap is never lost to a repaint. */
+  const sig=JSON.stringify([p.i,p.opts,o.mine,o.picks,o.correct,o.enabled,p.names]);
+  if(el._sig===sig)return;el._sig=sig;
+  const tg=optTags(p,o.picks||[null,null]);
+  el.innerHTML=p.opts.map((v,k)=>{
+    let cls='opt';
+    if(o.correct!=null)cls+=(v===o.correct?' right':' wrong');
+    else if(o.mine!=null)cls+=(v===o.mine?' me'+slot:' dim');
+    else if(!o.enabled)cls+=' dim';
+    return `<button class="${cls}" data-v="${v}" ${o.enabled?'':'disabled'} aria-label="Option ${'ABCDEF'[k]}: ${fmt(v)}"><span class="ltr">${'ABCDEF'[k]}</span>${fmt(v)}${tg(v)}</button>`;
+  }).join('');
+}
 function paintOpen(p){
   const open=p.phase==='open',reading=p.phase==='read';
   $('clock').style.visibility=(open||reading)?'visible':'hidden';
   $('cl').textContent=reading?'seconds to read':'seconds to guess';
   $('lockrow').style.display=reading?'none':'';
-  const L=[0,1].map(i=>`<div class="who p${i}${p.locked[i]?' on':''}"><span>${esc(nm(p,i))}</span><span class="t">${p.locked[i]?'LOCKED':(open?'thinking…':'no guess')}</span></div>`).join('');
+  const L=[0,1].map(i=>`<div class="who p${i}${p.locked[i]?' on':''}"><span>${esc(nm(p,i))}</span><span class="t">${p.locked[i]?'LOCKED':(open?'thinking\u2026':'no answer')}</span></div>`).join('');
   $('lockrow').innerHTML=L;
-  if(!HOST){
-    const me=(slot===0||slot===1);
-    $('entry').hidden=!me;
-    const done=myLocked(p);
-    const timeUp=!open||(p.timerEnd&&now()>=p.timerEnd);
-    inp0=$('gIn');inp0.placeholder=reading?'Opens after reading':'Your number';
-    const inp=$('gIn');
-    inp.disabled=!me||done||timeUp;
-    if(done){inp.value=fmt(myGuess.v);$('gPrev').textContent='Locked in: '+fmt(myGuess.v)+(words(myGuess.v)?' ('+words(myGuess.v)+')':'')}
-    else updatePreview();
-    $('lockBtn').disabled=!me||done||timeUp||parseGuess(inp.value)===null;
-    $('lockBtn').textContent=done?'LOCKED':(armed?'TAP AGAIN TO LOCK':'LOCK IN');
-    $('lockBtn').classList.toggle('armed',armed&&!done);
-    document.querySelectorAll('.mult button').forEach(b=>b.disabled=!me||done||timeUp);
-  }else{
-    const g=H.g;
-    $('hostG').textContent=`${nm(p,0)}: ${g[0]==null?'—':fmt(g[0])}   ·   ${nm(p,1)}: ${g[1]==null?'—':fmt(g[1])}`;
-  }
-}
-function updatePreview(){
-  const v=parseGuess($('gIn').value);
-  $('gPrev').textContent=v===null?($('gIn').value.trim()?'Numbers only. Use K, M or B for big ones':''):('= '+fmt(v)+(words(v)?'  ·  '+words(v):''));
+  const me=!HOST&&(slot===0||slot===1);
+  const done=!HOST&&myLocked(p);
+  const timeUp=!open||(p.timerEnd&&now()>=p.timerEnd);
+  renderOpts($('opts'),p,{mine:done?myGuess.v:null,picks:HOST?H.g:[null,null],correct:null,enabled:me&&!done&&!timeUp});
+  if(HOST){const g=H.g;$('hostG').textContent=`${nm(p,0)}: ${g[0]==null?'\u2014':fmt(g[0])}   \u00b7   ${nm(p,1)}: ${g[1]==null?'\u2014':fmt(g[1])}`}
 }
 function updateClock(){
   const p=P;
@@ -600,9 +635,9 @@ function updateClock(){
   const left=Math.max(0,(p.timerEnd-now())/1000);
   const n=Math.ceil(left);
   $('cn').textContent=n;
-  const c=$('clock');c.classList.add('run');c.classList.toggle('low',left<=5&&left>0);
-  if(n<=5&&n>0&&beep!==n){beep=n;SND.warn()}
-  if(left<=0&&!HOST){const inp=$('gIn');if(!inp.disabled){inp.disabled=true;$('lockBtn').disabled=true}}
+  const c=$('clock');c.classList.add('run');c.classList.toggle('low',left<=3&&left>0);
+  if(n<=3&&n>0&&beep!==n){beep=n;SND.warn()}
+  if(left<=0&&!HOST&&!H.tuPainted){H.tuPainted=true;paintOpen(p)}
   if(HOST&&left<=0&&H.phase==='open'&&!H.revTimer){H.revTimer=setTimeout(()=>{H.revTimer=null;doReveal()},1300)}
 }
 setInterval(updateClock,100);
@@ -637,6 +672,7 @@ function placeBeam(deg){
   if(b)b.setAttribute('transform','translate('+rx.toFixed(1)+' '+ry.toFixed(1)+')');
 }
 function targetAngle(c,r,final){
+  if(final&&r.ok){return r.ok[0]&&!r.ok[1]?-24:(r.ok[1]&&!r.ok[0]?24:0)}
   const g=r.g;
   const d0=g[0]==null?Infinity:Math.abs(c-g[0]),d1=g[1]==null?Infinity:Math.abs(c-g[1]);
   if(d0===Infinity&&d1===Infinity)return 0;
@@ -655,6 +691,8 @@ function startReveal(p){
   const dur=4800+Math.min(3600,Math.log10(Math.max(10,r.a))*420);
   anim={r,dec,t0:r.t0||now(),dur,max:Math.max(tail,1e-9)*1.04,lastTick:-1};
   $('rnote').textContent='';$('results').innerHTML='';
+  renderOpts($('optsRev'),Object.assign({},p,{opts:r.opts&&r.opts.length?r.opts:p.opts}),{mine:null,picks:r.g,correct:null,enabled:true});
+  $('optsRev').querySelectorAll('button').forEach(b=>b.disabled=true);
   $('cunit').textContent=r.unit?r.unit:'';
   buildTrack(p);buildScale(r);
   if(loopId)cancelAnimationFrame(loopId);
@@ -695,7 +733,7 @@ function finishReveal(){
   const p=P;paintReveal(p,false);view(p);
   const r=p.reveal;
   if(r.w>=0){SND.win();const mine=(slot===0||slot===1)&&slot===r.w;vibe(mine?[60,40,60,40,220]:[40])}
-  else if(r.w===-1){SND.tie();vibe([80,60,80])}
+  else if(r.w===-1){SND.win();vibe([60,40,60,40,120])}
   else{SND.none();vibe([200])}
 }
 function paintReveal(p,instant){
@@ -708,23 +746,24 @@ function paintReveal(p,instant){
   }
   const c=$('count');c.firstChild.nodeValue=fmt(r.a,decOf(r.a));c.classList.add('done');
   [0,1].forEach(i=>{pinEls[i]&&pinEls[i].classList.remove('hit')});
+  renderOpts($('optsRev'),Object.assign({},p,{opts:r.opts&&r.opts.length?r.opts:p.opts}),{mine:null,picks:r.g,correct:r.a,enabled:false});
   $('results').innerHTML=[0,1].map(i=>{
     const g=r.g[i];
-    const off=g==null?'No guess locked in':(r.d[i]===0?'Exactly right':'Off by '+fmt(r.d[i],decOf(r.a)>decOf(g)?decOf(r.a):decOf(g))+(r.pct[i]!=null&&!r.scale?' ('+(r.pct[i]<10?r.pct[i].toFixed(1):Math.round(r.pct[i]))+'%)':''));
-    return `<div class="rcard p${i}${r.w===i?' win':''}">${r.w===i?'<span class="ribbon">CLOSEST</span>':''}<div class="nm">${esc(nm(p,i))}</div><div class="gv">${g==null?'—':fmt(g)}</div><div class="off">${off}</div><div class="pt">+${r.p[i]}</div></div>`;
+    const off=g==null?'No answer locked in':(r.ok[i]?'Correct!':'Wrong');
+    return `<div class="rcard p${i}${r.ok[i]?' win':''}">${r.ok[i]?'<span class="ribbon">CORRECT</span>':''}<div class="nm">${esc(nm(p,i))}</div><div class="gv">${g==null?'\u2014':fmt(g)}</div><div class="off">${off}</div><div class="pt">+${r.p[i]}</div></div>`;
   }).join('');
-  $('rnote').textContent=(r.scale?'Scored by the gap measured against '+fmt(r.scale)+'. ':'')+(r.note||'');
+  $('rnote').textContent=r.note||'';
   paintScores(p);buildDots(p);
 }
 function resetRevealUi(){$('count').classList.remove('done');$('count').firstChild.nodeValue='0'}
 
 function paintFinal(p){
   const t=totals(p);
-  let w0=0,w1=0;Object.keys(p.won).forEach(k=>{if(p.won[k]===0)w0++;else if(p.won[k]===1)w1++});
+  let w0=0,w1=0;Object.keys(p.results).forEach(k=>{const x=p.results[k]||[];if(+x[0]>0)w0++;if(+x[1]>0)w1++});
   const lead=t[0]===t[1]?-1:(t[0]>t[1]?0:1);
   $('sDone').innerHTML=`<div class="chips" style="justify-content:center"><span class="chip">Final</span></div>
   <h2>${lead<0?'It’s a tie!':esc(nm(p,lead))+' wins!'}</h2>
-  <div class="tot"><div class="rcard p0${lead===0?' win':''}"><div class="nm">${esc(nm(p,0))}</div><div class="pt">${t[0]}</div><div class="off">${w0} question${w0===1?'':'s'} won</div></div><div class="rcard p1${lead===1?' win':''}"><div class="nm">${esc(nm(p,1))}</div><div class="pt">${t[1]}</div><div class="off">${w1} question${w1===1?'':'s'} won</div></div></div>`;
+  <div class="tot"><div class="rcard p0${lead===0?' win':''}"><div class="nm">${esc(nm(p,0))}</div><div class="pt">${t[0]}</div><div class="off">${w0} correct answer${w0===1?'':'s'}</div></div><div class="rcard p1${lead===1?' win':''}"><div class="nm">${esc(nm(p,1))}</div><div class="pt">${t[1]}</div><div class="off">${w1} correct answer${w1===1?'':'s'}</div></div></div>`;
 }
 
 /* ---------- host ---------- */
@@ -775,10 +814,10 @@ async function doReveal2(){
     });
     gs=best.map(b=>b?b.v:null);
   }catch(e){gs=H.g.slice()}
-  const j=judge(c.a,gs,c.scale,deck.bands);
+  const j=judge(c.a,gs,deck.points||1);
   const fin=v=>(v==null||!isFinite(v))?null:v;
   H.results[H.i]=j.p;H.won[H.i]=j.w;H.phase='reveal';H.seq++;
-  H.reveal={seq:H.seq,t0:now()+1500,a:c.a,g:gs,p:j.p,d:j.d.map(fin),pct:j.pct.map(fin),w:j.w,unit:c.unit||'',note:c.note||'',scale:c.scale||null};
+  H.reveal={seq:H.seq,t0:now()+1500,a:c.a,g:gs,p:j.p,ok:j.ok,opts:c.o,w:j.w,unit:c.unit||'',note:c.note||''};
   commit();
 }
 function subscribeGuess(){
@@ -817,7 +856,7 @@ async function hostBoot(){
   let hk='';try{hk=localStorage.getItem('nkey'+room)||''}catch(e){}
   if(!hk){hk=randomCode()+randomCode().slice(0,2);try{await R('hostkey').set(hk);try{localStorage.setItem('nkey'+room,hk)}catch(e){}}catch(e){hk=''}}
   $('keyIn').value=hk||'Republish the database rules';
-  try{const d=await R('deck').once('value');if(d.exists()){const n=normalizeDeck(d.val().cards?{title:d.val().title,shuffle:d.val().shuffle,bands:d.val().bands,readSecs:d.val().readSecs,questions:d.val().cards.map(c=>({category:(d.val().cats||[])[c.c],question:c.q,answer:c.a,unit:c.unit,note:c.note,scale:c.scale}))}:d.val());if(n.deck)deck=n.deck}}
+  try{const d=await R('deck').once('value');if(d.exists()){const n=normalizeDeck(d.val().cards?{title:d.val().title,shuffle:d.val().shuffle,bands:d.val().bands,readSecs:d.val().readSecs,points:d.val().points,questions:d.val().cards.map(c=>({category:(d.val().cats||[])[c.c],question:c.q,answer:c.a,options:c.o,unit:c.unit,note:c.note,scale:c.scale}))}:d.val());if(n.deck)deck=n.deck}}
   catch(e){showMsg('Could not read the questions','Check your Firebase rules and try again.');return}
   R('state').on('value',onState,()=>{});
   if(!deck||!deck.cards.length){hideMsg();openSetup();return}
@@ -872,9 +911,9 @@ function onState(snap){
   if(!snap.exists()){if(!HOST)showMsg('Waiting for the host','The game appears here once the host opens it.');return}
   hideMsg();
   const prev=P;P=normPub(snap.val());
-  if(prev&&prev.i!==P.i){myGuess=null;armed=false;$('gIn').value='';animSeq=null;animDone=false;resetRevealUi();beep=-1;lastQKey=''}
+  if(prev&&prev.i!==P.i){myGuess=null;armed=false;H.tuPainted=false;animSeq=null;animDone=false;resetRevealUi();beep=-1;lastQKey=''}
   if(prev&&prev.phase==='open'&&P.phase!=='open'){armed=false}
-  if(prev&&prev.phase!=='open'&&P.phase==='open'){SND.open();vibe([60]);armed=false}
+  if(prev&&prev.phase!=='open'&&P.phase==='open'){SND.open();vibe([60]);armed=false;H.tuPainted=false}
   if(P.phase==='reveal'){if(!P.reveal){}}else{animDone=false;if(P.phase!=='reveal')resetRevealUi()}
   if(!HOST&&P.phase==='reveal'&&animSeq!==(P.reveal&&P.reveal.seq)){ /* instant if already finished */
     const r=P.reveal;
@@ -915,27 +954,21 @@ function playerBoot(){
   R('state').on('value',snap=>{got=true;onState(snap)},()=>showMsg('Could not load the game','Check the room code and your connection.'));
 }
 let locking=false;
-async function lockIn(){
+async function lockIn(v){
   if(locking||HOST||!P||P.phase!=='open'||(slot!==0&&slot!==1)||myLocked(P))return;
-  const v=parseGuess($('gIn').value);if(v===null)return;
+  if(typeof v!=='number'||P.opts.indexOf(v)<0)return;
   if(P.timerEnd&&now()>=P.timerEnd)return;
-  armed=false;locking=true;
+  locking=true;
+  /* show the pick straight away */
+  myGuess={slot,q:P.i,v};paintOpen(P);
   try{
     await R('guess/'+uid).set({slot,q:P.i,v,t:firebase.database.ServerValue.TIMESTAMP});
     SND.lock();vibe([40,30,80]);
-  }catch(e){setStatus('Could not lock in. Check the clock and your connection');paintOpen(P)}
+  }catch(e){myGuess=null;setStatus('Could not lock in. Check the clock and your connection');if(P)paintOpen(P)}
   finally{locking=false}
 }
-/* Lock on the first touch: on phones the first tap used to only close the keyboard and shift the layout, so the click never landed. */
-$('lockBtn').addEventListener('pointerdown',e=>{e.preventDefault();lockIn()});
-$('lockBtn').addEventListener('click',lockIn);
-$('gIn').addEventListener('input',()=>{armed=false;if(P)paintOpen(P)});
-$('gIn').addEventListener('keydown',e=>{if(e.key==='Enter')lockIn()});
-document.querySelectorAll('.mult button').forEach(b=>b.addEventListener('click',()=>{
-  const m=+b.dataset.m;const inp=$('gIn');
-  if(!m){inp.value='';}else{const v=parseGuess(inp.value);if(v!==null&&v>0){const n=Math.round(v*m*1e6)/1e6;if(n<=1e15)inp.value=String(n)}}
-  armed=false;if(P)paintOpen(P);inp.focus();
-}));
+/* Lock on first touch so a phone never needs a second tap. */
+$('opts').addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-v]');if(!b||b.disabled)return;e.preventDefault();lockIn(+b.dataset.v)});
 
 /* ---------- entry ---------- */
 async function createRoom(){
